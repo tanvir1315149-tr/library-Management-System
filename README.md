@@ -27,3 +27,4 @@ Upload all files to a GitHub repository, then enable **Settings → Pages → De
 - CSS3
 - Vanilla JavaScript
 - LocalStorage
+  
