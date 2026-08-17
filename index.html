@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>📚 Library</h2>
+    <button class="nav active" data-section="dashboard">Dashboard</button>
+    <button class="nav" data-section="books">Books</button>
+    <button class="nav" data-section="members">Members</button>
+    <button class="nav" data-section="issues">Issue / Return</button>
+  </aside>
+
+  <main class="main">
+    <header>
+      <div>
+        <h1>Library Management System</h1>
+        <p>Manage books, members and borrowing records easily.</p>
+      </div>
+    </header>
+
+    <section id="dashboard" class="section active">
+      <div class="cards">
+        <div class="card"><span>Total Books</span><strong id="totalBooks">0</strong></div>
+        <div class="card"><span>Available Books</span><strong id="availableBooks">0</strong></div>
+        <div class="card"><span>Members</span><strong id="totalMembers">0</strong></div>
+        <div class="card"><span>Issued</span><strong id="issuedBooks">0</strong></div>
+      </div>
+      <div class="panel">
+        <h2>Welcome 👋</h2>
+        <p>Use the menu to manage your library. All data is saved in your browser using LocalStorage.</p>
+      </div>
+    </section>
+
+    <section id="books" class="section">
+      <div class="panel">
+        <div class="section-head">
+          <h2>Books</h2>
+          <button class="primary" id="addBookBtn">+ Add Book</button>
+        </div>
+        <input id="bookSearch" class="search" placeholder="Search by title, author or category...">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Qty</th><th>Available</th><th>Actions</th></tr></thead>
+            <tbody id="bookTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="members" class="section">
+      <div class="panel">
+        <div class="section-head">
+          <h2>Members</h2>
+          <button class="primary" id="addMemberBtn">+ Add Member</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Actions</th></tr></thead>
+            <tbody id="memberTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="issues" class="section">
+      <div class="panel">
+        <div class="section-head"><h2>Issue / Return</h2><button class="primary" id="issueBtn">+ Issue Book</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Issue Date</th><th>Return Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="issueTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" id="closeModal">×</button>
+      <h2 id="modalTitle">Add</h2>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
